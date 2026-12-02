@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: jdx/mise-action@v5.5.0
+      - name: jactionlint
+        run: mise run lint:actions
+      - name: Actions lockfile
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: mise run actions:verify
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm build

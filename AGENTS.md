@@ -1,0 +1,77 @@
+# AGENTS.md
+
+`@muchobien/ui` is a shared HTML/CSS foundation: one layered stylesheet (`ui.css`), its tokens on
+their own (`tokens.css`), and an optional script of light-DOM custom elements (`ui.js`). Apps and
+agent-built pages load it from npm or from jsDelivr.
+
+## Layout
+
+| Path                     | What it holds                                                               |
+| ------------------------ | --------------------------------------------------------------------------- |
+| `src/css/index.css`      | Declares the layer order and imports one file per layer; builds to `ui.css` |
+| `src/css/reset.css`      | `ui.reset`: element defaults the other layers build on                      |
+| `src/css/tokens.css`     | `ui.tokens`: the `--mb-*` custom properties; also published on its own      |
+| `src/css/base.css`       | `ui.base`: native elements styled without classes                           |
+| `src/css/components.css` | `ui.components`: `data-*` variants and component classes                    |
+| `src/css/utils.css`      | `ui.utils`: layout classes and helpers                                      |
+| `src/js/ui.ts`           | Entry for `ui.js`: the custom elements                                      |
+| `dist/`                  | Build output, published to npm; not committed                               |
+
+## Commands
+
+```zsh
+mise install                  # node, pnpm, jactionlint, gh-actions-lock
+pnpm install
+pnpm check                    # format, lint and type checks (vp check)
+pnpm fmt                      # format with vp fmt
+pnpm build                    # writes dist/ui.css, dist/tokens.css and dist/ui.js
+mise run lint:actions         # after changing .github/workflows
+mise run actions:lock         # after changing an action version; commit actions.lock
+```
+
+Run `pnpm check` and `pnpm build` before committing. CI runs the same commands.
+
+## Browser support
+
+- Targets are the latest stable Chrome (desktop and Android) and the latest iOS Safari. No other
+  browsers, and no older versions.
+- A feature shipped in both stable releases is used directly, with no fallback or polyfill.
+- A feature only in Chrome, or only in a Safari beta or Technology Preview, goes behind
+  `@supports` (CSS) or a feature check (JS), and the page must work without it.
+- Before writing CSS, HTML or client-side JS, search `modern-web-guidance` for the feature and
+  check its support in both browsers' current releases. Don't rely on remembered support data.
+- Set `build.target` and `build.cssTarget` in `vite.config.ts` to the current versions so the
+  build doesn't lower nesting, `light-dark()` or other supported syntax.
+
+## Layers
+
+- The order is `@layer ui.reset, ui.tokens, ui.base, ui.components, ui.utils`, declared once at the
+  top of `src/css/index.css`. Every rule lives in the layer of its file; nothing in the library is
+  unlayered.
+- Consumers override the library with unlayered CSS. Never use `!important`.
+- Write selectors inside `:where()` in `ui.reset` and `ui.base` so they have no specificity.
+- No rules on `*`: reset and style named elements.
+- `ui.tokens` only declares custom properties and `color-scheme`. Other layers read tokens and never
+  hard-code colours, radii, spacing or font sizes.
+- Tokens are semantic and prefixed `--mb-`. Raw scales stay private to `tokens.css`.
+- Colours are oklch, tints come from relative colour syntax, and both schemes come from
+  `light-dark()`.
+- Font sizes are in `rem` or `em`, line heights unitless. Don't set a font size on `:root` or `html`.
+
+## Markup vocabulary
+
+- Native elements are styled without classes. Behaviour comes from the platform first: `<dialog>`,
+  `popover`, `commandfor`, `<details>` and the customizable `<select>`.
+- Variants are a closed set of `data-*` attributes (`data-variant`, `data-size`), plus a few
+  component and layout classes. Each value and class is listed in `vocabulary.json`; adding one
+  means adding it there, to the kitchen sink and to `llms.txt` in the same change.
+- No Tailwind or utility-class soup in the library or in pages built with it.
+- Custom elements use light DOM only, take string attributes, and are defined behind a
+  `customElements.get` guard so the script can load twice. Their markup works before the script
+  runs.
+
+## Code
+
+- Minimal diffs. Don't refactor nearby code, and don't add helpers with a single caller.
+- No comments explaining what code does; rationale goes in the commit description.
+- No nested ternaries, no single-letter variable names, braces on every conditional.

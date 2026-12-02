@@ -1,0 +1,39 @@
+{
+  "name": "@muchobien/ui",
+  "version": "0.0.0",
+  "description": "Shared HTML/CSS UI foundation for server-rendered apps and agent-built pages",
+  "homepage": "https://ui.muchobien.dev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/muchobien/ui.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    "./ui.css": "./dist/ui.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./ui.js": "./dist/ui.js"
+  },
+  "scripts": {
+    "build": "vp build",
+    "check": "vp check --deny-warnings",
+    "fmt": "vp fmt",
+    "lint": "vp lint --deny-warnings"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
+    "vite-plus": "1.8.0"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.26.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.26.0"
+}
