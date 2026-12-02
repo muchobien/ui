@@ -21,9 +21,12 @@
     "build": "vp build",
     "check": "vp check --deny-warnings",
     "fmt": "vp fmt",
-    "lint": "vp lint --deny-warnings"
+    "lint": "vp lint --deny-warnings",
+    "contrast": "node scripts/contrast.ts"
   },
   "devDependencies": {
+    "@types/node": "26.6.11",
+    "playwright": "1.65.2",
     "typescript": "7.0.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
     "vite-plus": "1.8.0"

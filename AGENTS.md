@@ -25,11 +25,12 @@ pnpm install
 pnpm check                    # format, lint and type checks (vp check)
 pnpm fmt                      # format with vp fmt
 pnpm build                    # writes dist/ui.css, dist/tokens.css and dist/ui.js
+pnpm contrast                 # WCAG contrast and sRGB gamut of the colour tokens, both schemes
 mise run lint:actions         # after changing .github/workflows
 mise run actions:lock         # after changing an action version; commit actions.lock
 ```
 
-Run `pnpm check` and `pnpm build` before committing. CI runs the same commands.
+Run `pnpm check` and `pnpm build` before committing, and `pnpm contrast` after changing colours. CI runs the same commands.
 
 ## Browser support
 
@@ -42,6 +43,8 @@ Run `pnpm check` and `pnpm build` before committing. CI runs the same commands.
   check its support in both browsers' current releases. Don't rely on remembered support data.
 - Set `build.target` and `build.cssTarget` in `vite.config.ts` to the current versions so the
   build doesn't lower nesting, `light-dark()` or other supported syntax.
+- Playwright's WebKit, when it emulates a dark OS, resolves `light-dark()` to the dark value even
+  under `color-scheme: light`; Safari itself doesn't. Check light overrides in Safari.
 
 ## Layers
 
@@ -53,9 +56,12 @@ Run `pnpm check` and `pnpm build` before committing. CI runs the same commands.
 - No rules on `*`: reset and style named elements.
 - `ui.tokens` only declares custom properties and `color-scheme`. Other layers read tokens and never
   hard-code colours, radii, spacing or font sizes.
-- Tokens are semantic and prefixed `--mb-`. Raw scales stay private to `tokens.css`.
-- Colours are oklch, tints come from relative colour syntax, and both schemes come from
-  `light-dark()`.
+- Tokens are semantic and prefixed `--mb-`. There is no public raw colour scale.
+- Colours are oklch and both schemes come from `light-dark()`. Translucent tints come from
+  `color-mix(in oklab, <colour> N%, transparent)`; don't derive tints by changing oklch lightness,
+  which can leave the sRGB gamut.
+- A page pins a scheme with `<meta name="color-scheme" content="light|dark">`, and a subtree with
+  `data-theme="light|dark"`. Both only set `color-scheme`; `:root` stays `light dark` by default.
 - Font sizes are in `rem` or `em`, line heights unitless. Don't set a font size on `:root` or `html`.
 
 ## Markup vocabulary
