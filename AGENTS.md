@@ -51,7 +51,8 @@ Run `pnpm check` and `pnpm build` before committing, and `pnpm contrast` after c
 - The order is `@layer ui.reset, ui.tokens, ui.base, ui.components, ui.utils`, declared once at the
   top of `src/css/index.css`. Every rule lives in the layer of its file; nothing in the library is
   unlayered.
-- Consumers override the library with unlayered CSS. Never use `!important`.
+- Consumers override the library with unlayered CSS. The only `!important` is the `[hidden]` rule in
+  `ui.reset`, so a later layer setting `display` can't reveal hidden elements; add no others.
 - Write selectors inside `:where()` in `ui.reset` and `ui.base` so they have no specificity.
 - No rules on `*`: reset and style named elements.
 - `ui.tokens` only declares custom properties and `color-scheme`. Other layers read tokens and never
@@ -68,6 +69,10 @@ Run `pnpm check` and `pnpm build` before committing, and `pnpm contrast` after c
 
 - Native elements are styled without classes. Behaviour comes from the platform first: `<dialog>`,
   `popover`, `commandfor`, `<details>` and the customizable `<select>`.
+- A popover anchors to the button that opens it (`popovertarget` or `commandfor`). Open one from
+  script with `showPopover({ source: button })`; without a source it has no anchor.
+- Hover styles go inside `@media (hover: hover)`. Motion that moves, scales or rotates goes inside
+  `@media (prefers-reduced-motion: no-preference)`; there is no global reduced-motion reset.
 - Variants are a closed set of `data-*` attributes (`data-variant`, `data-size`), plus a few
   component and layout classes. Each value and class is listed in `vocabulary.json`; adding one
   means adding it there, to the kitchen sink and to `llms.txt` in the same change.

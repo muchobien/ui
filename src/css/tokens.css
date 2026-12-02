@@ -69,6 +69,12 @@
     --mb-ease: cubic-bezier(0.2, 0, 0, 1);
   }
 
+  @media (pointer: fine) {
+    :where(:root) {
+      --mb-control-size: 2.25rem;
+    }
+  }
+
   :where(:root:has(> head > meta[name="color-scheme"][content="light"]), [data-theme="light"]) {
     color-scheme: light;
   }
