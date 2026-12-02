@@ -195,7 +195,7 @@
     font-weight: 500;
     line-height: 1.25;
     cursor: pointer;
-    transition-property: background-color, border-color, scale;
+    transition-property: color, background-color, border-color, scale;
     transition-duration: var(--mb-duration-fast);
     transition-timing-function: var(--mb-ease);
 

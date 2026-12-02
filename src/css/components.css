@@ -253,4 +253,154 @@
       outline-offset: 2px;
     }
   }
+
+  :where(ui-tabs) {
+    display: block;
+  }
+
+  :where(ui-tabs > [role="tablist"]) {
+    display: flex;
+    gap: var(--mb-space-1);
+    margin-block-end: var(--mb-space-4);
+    overflow-x: auto;
+    border-block-end: 1px solid var(--mb-border);
+  }
+
+  :where(ui-tabs > [role="tablist"] > button) {
+    position: relative;
+    flex: none;
+    padding-inline: var(--mb-space-3);
+    border: 0;
+    border-radius: var(--mb-radius-sm) var(--mb-radius-sm) 0 0;
+    color: var(--mb-fg-muted);
+    background: transparent;
+    font-weight: 500;
+    outline-offset: -2px;
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--mb-fg);
+      }
+    }
+
+    &[aria-selected="true"] {
+      color: var(--mb-fg);
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: auto var(--mb-space-2) 0;
+        border-block-end: 2px solid var(--mb-accent-fill);
+      }
+    }
+  }
+
+  :where(ui-toast) {
+    position: fixed;
+    position-area: none;
+    inset: auto var(--mb-space-4) var(--mb-space-4) auto;
+    box-sizing: border-box;
+    inline-size: min(24rem, 100% - 2 * var(--mb-space-4));
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+
+    &:popover-open {
+      display: flex;
+      flex-direction: column;
+      gap: var(--mb-space-2);
+    }
+
+    & > div {
+      border-radius: var(--mb-radius-md);
+      background: var(--mb-overlay);
+      box-shadow: var(--mb-shadow-lg);
+      transition: opacity var(--mb-duration) var(--mb-ease);
+
+      @starting-style {
+        opacity: 0;
+      }
+    }
+
+    & .notice {
+      display: flex;
+      align-items: center;
+      gap: var(--mb-space-2);
+      margin: 0;
+      padding-inline-end: var(--mb-space-2);
+
+      & > p {
+        flex: 1;
+        margin: 0;
+      }
+    }
+  }
+
+  :where(ui-copy) {
+    position: relative;
+    display: inline-flex;
+
+    & > [role="status"] {
+      position: absolute;
+      inset-block-end: calc(100% + var(--mb-space-1));
+      inset-inline-start: 50%;
+      translate: -50% 0;
+      padding: 0.125rem var(--mb-space-2);
+      border-radius: var(--mb-radius-sm);
+      color: var(--mb-bg);
+      background: var(--mb-fg);
+      font-size: var(--mb-text-xs);
+      white-space: nowrap;
+      pointer-events: none;
+      transition: opacity var(--mb-duration-fast) var(--mb-ease);
+
+      &:empty {
+        opacity: 0;
+      }
+    }
+  }
+
+  :where(ui-table-sort) {
+    display: block;
+    overflow-x: auto;
+
+    & th:has(> button) {
+      padding: 0;
+    }
+
+    & th > button {
+      justify-content: flex-start;
+      inline-size: 100%;
+      min-block-size: 0;
+      padding: var(--mb-space-2) var(--mb-space-3);
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      font-weight: inherit;
+      outline-offset: -2px;
+
+      &::after {
+        content: "";
+        flex-shrink: 0;
+        inline-size: 1em;
+        block-size: 1em;
+        background-color: var(--mb-fg-muted);
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 15 5 5 5-5'/%3E%3Cpath d='m7 9 5-5 5 5'/%3E%3C/svg%3E")
+          no-repeat center / contain;
+      }
+    }
+
+    & th[aria-sort="ascending"] > button::after {
+      background-color: currentColor;
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 7-7 7 7'/%3E%3Cpath d='M12 19V5'/%3E%3C/svg%3E");
+    }
+
+    & th[aria-sort="descending"] > button::after {
+      background-color: currentColor;
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14'/%3E%3Cpath d='m19 12-7 7-7-7'/%3E%3C/svg%3E");
+    }
+  }
 }
