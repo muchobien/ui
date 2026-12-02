@@ -1,2 +1,256 @@
 @layer ui.components {
+  :where(button, input:is([type="submit"], [type="button"], [type="reset"])) {
+    &:where([data-variant="primary"]) {
+      border-color: transparent;
+      color: var(--mb-on-fill);
+      background-color: var(--mb-accent-fill);
+    }
+
+    &:where([data-variant="danger"]) {
+      border-color: transparent;
+      color: var(--mb-on-fill);
+      background-color: var(--mb-danger-fill);
+    }
+
+    &:where([data-variant="ghost"]) {
+      border-color: transparent;
+      background-color: transparent;
+    }
+  }
+
+  :where([data-size="sm"]) {
+    --mb-control-size: 2rem;
+    padding: var(--mb-space-1) var(--mb-space-2);
+    font-size: var(--mb-text-sm);
+  }
+
+  :where(input, select, textarea):where([data-size="sm"]) {
+    font-size: max(1rem, 1em);
+  }
+
+  :where([data-size="lg"]) {
+    --mb-control-size: 3rem;
+    padding-inline: var(--mb-space-5);
+    font-size: var(--mb-text-lg);
+  }
+
+  :where(.card) {
+    padding: var(--mb-space-4);
+    border: 1px solid var(--mb-border);
+    border-radius: var(--mb-radius-lg);
+    background: var(--mb-bg);
+
+    & > :last-child {
+      margin-block-end: 0;
+    }
+  }
+
+  :where(.badge) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--mb-space-1);
+    padding: 0.125rem var(--mb-space-2);
+    border: 1px solid var(--mb-border);
+    border-radius: var(--mb-radius-full);
+    color: var(--mb-fg-muted);
+    font-size: var(--mb-text-xs);
+    font-weight: 500;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+
+  :where(.notice) {
+    margin-block: 0 var(--mb-space-4);
+    padding: var(--mb-space-3) var(--mb-space-4);
+    border: 1px solid var(--mb-border);
+    border-radius: var(--mb-radius-md);
+    background: var(--mb-surface);
+
+    & > :last-child {
+      margin-block-end: 0;
+    }
+  }
+
+  :where(.badge[data-variant="accent"]) {
+    border-color: transparent;
+    color: var(--mb-accent-fg);
+    background: var(--mb-accent-subtle);
+  }
+
+  :where(.notice[data-variant="accent"]) {
+    border-color: color-mix(in oklab, var(--mb-accent-fg) 35%, transparent);
+    background: var(--mb-accent-subtle);
+  }
+
+  :where(.badge[data-variant="success"]) {
+    border-color: transparent;
+    color: var(--mb-success-fg);
+    background: var(--mb-success-subtle);
+  }
+
+  :where(.notice[data-variant="success"]) {
+    border-color: color-mix(in oklab, var(--mb-success-fg) 35%, transparent);
+    background: var(--mb-success-subtle);
+  }
+
+  :where(.badge[data-variant="warning"]) {
+    border-color: transparent;
+    color: var(--mb-warning-fg);
+    background: var(--mb-warning-subtle);
+  }
+
+  :where(.notice[data-variant="warning"]) {
+    border-color: color-mix(in oklab, var(--mb-warning-fg) 35%, transparent);
+    background: var(--mb-warning-subtle);
+  }
+
+  :where(.badge[data-variant="danger"]) {
+    border-color: transparent;
+    color: var(--mb-danger-fg);
+    background: var(--mb-danger-subtle);
+  }
+
+  :where(.notice[data-variant="danger"]) {
+    border-color: color-mix(in oklab, var(--mb-danger-fg) 35%, transparent);
+    background: var(--mb-danger-subtle);
+  }
+
+  :where(.badge[data-variant="info"]) {
+    border-color: transparent;
+    color: var(--mb-info-fg);
+    background: var(--mb-info-subtle);
+  }
+
+  :where(.notice[data-variant="info"]) {
+    border-color: color-mix(in oklab, var(--mb-info-fg) 35%, transparent);
+    background: var(--mb-info-subtle);
+  }
+
+  :where(.toolbar) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--mb-space-2);
+    row-gap: var(--mb-space-2);
+
+    & > :where(input, select) {
+      inline-size: auto;
+    }
+
+    & > :where(:not(button, input, select, textarea, a, label)) {
+      min-inline-size: 0;
+    }
+  }
+
+  :where(.empty) {
+    padding: var(--mb-space-6) var(--mb-space-4);
+    border: 1px dashed var(--mb-border-strong);
+    border-radius: var(--mb-radius-lg);
+    color: var(--mb-fg-muted);
+    text-align: center;
+
+    & > :where(h1, h2, h3, h4) {
+      color: var(--mb-fg);
+    }
+
+    & > :last-child {
+      margin-block-end: 0;
+    }
+  }
+
+  :where(.skeleton) {
+    display: block;
+    block-size: 1lh;
+    border-radius: var(--mb-radius-sm);
+    background: color-mix(in oklab, var(--mb-fg) 12%, transparent);
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: mb-skeleton 1.5s ease-in-out infinite;
+    }
+  }
+
+  @keyframes mb-skeleton {
+    50% {
+      opacity: 0.4;
+    }
+  }
+
+  :where(.menu) {
+    min-inline-size: 10rem;
+    padding: var(--mb-space-1);
+
+    &:popover-open {
+      display: flex;
+      flex-direction: column;
+    }
+
+    & > :where(button, a) {
+      box-sizing: border-box;
+      gap: var(--mb-space-2);
+      justify-content: flex-start;
+      min-block-size: var(--mb-control-size);
+      padding: var(--mb-space-2) var(--mb-space-3);
+      border: 0;
+      border-radius: var(--mb-radius-sm);
+      color: var(--mb-fg);
+      background: transparent;
+      font-weight: 400;
+      line-height: 1.25;
+      text-align: start;
+      text-decoration: none;
+    }
+
+    & > a {
+      display: flex;
+      align-items: center;
+    }
+
+    & > :where(button, a):is(:hover, :focus-visible) {
+      background: var(--mb-hover);
+    }
+
+    & > :where([data-variant="danger"]) {
+      color: var(--mb-danger-fg);
+    }
+
+    & > hr {
+      margin: var(--mb-space-1) 0;
+    }
+  }
+
+  :where(.segmented) {
+    display: inline-flex;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid var(--mb-border);
+    border-radius: var(--mb-radius-md);
+    background: var(--mb-surface);
+
+    & > label {
+      position: relative;
+      justify-content: center;
+      min-block-size: calc(var(--mb-control-size) - 6px);
+      padding-inline: var(--mb-space-3);
+      border-radius: var(--mb-radius-sm);
+      font-weight: 500;
+    }
+
+    & > label > input {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      opacity: 0;
+    }
+
+    & > label:has(:checked) {
+      background: var(--mb-bg);
+      box-shadow: var(--mb-shadow-sm);
+    }
+
+    & > label:has(:focus-visible) {
+      outline: 2px solid var(--mb-focus);
+      outline-offset: 2px;
+    }
+  }
 }

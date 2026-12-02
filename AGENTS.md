@@ -6,16 +6,18 @@ agent-built pages load it from npm or from jsDelivr.
 
 ## Layout
 
-| Path                     | What it holds                                                               |
-| ------------------------ | --------------------------------------------------------------------------- |
-| `src/css/index.css`      | Declares the layer order and imports one file per layer; builds to `ui.css` |
-| `src/css/reset.css`      | `ui.reset`: element defaults the other layers build on                      |
-| `src/css/tokens.css`     | `ui.tokens`: the `--mb-*` custom properties; also published on its own      |
-| `src/css/base.css`       | `ui.base`: native elements styled without classes                           |
-| `src/css/components.css` | `ui.components`: `data-*` variants and component classes                    |
-| `src/css/utils.css`      | `ui.utils`: layout classes and helpers                                      |
-| `src/js/ui.ts`           | Entry for `ui.js`: the custom elements                                      |
-| `dist/`                  | Build output, published to npm; not committed                               |
+| Path                     | What it holds                                                                    |
+| ------------------------ | -------------------------------------------------------------------------------- |
+| `src/css/index.css`      | Declares the layer order and imports one file per layer; builds to `ui.css`      |
+| `src/css/reset.css`      | `ui.reset`: element defaults the other layers build on                           |
+| `src/css/tokens.css`     | `ui.tokens`: the `--mb-*` custom properties; also published on its own           |
+| `src/css/base.css`       | `ui.base`: native elements styled without classes                                |
+| `src/css/components.css` | `ui.components`: `data-*` variants and component classes                         |
+| `src/css/utils.css`      | `ui.utils`: layout classes and helpers                                           |
+| `src/js/ui.ts`           | Entry for `ui.js`: the custom elements                                           |
+| `vocabulary.json`        | The closed list of classes, `data-*` values and icons pages may use; published   |
+| `scripts/icons.ts`       | Builds `dist/icons.css` and `dist/icons.svg` from the icons in `vocabulary.json` |
+| `dist/`                  | Build output, published to npm; not committed                                    |
 
 ## Commands
 
@@ -24,7 +26,7 @@ mise install                  # node, pnpm, jactionlint, gh-actions-lock
 pnpm install
 pnpm check                    # format, lint and type checks (vp check)
 pnpm fmt                      # format with vp fmt
-pnpm build                    # writes dist/ui.css, dist/tokens.css and dist/ui.js
+pnpm build                    # writes dist/ui.css, tokens.css, ui.js, icons.css and icons.svg
 pnpm contrast                 # WCAG contrast and sRGB gamut of the colour tokens, both schemes
 mise run lint:actions         # after changing .github/workflows
 mise run actions:lock         # after changing an action version; commit actions.lock
@@ -77,6 +79,10 @@ Run `pnpm check` and `pnpm build` before committing, and `pnpm contrast` after c
   component and layout classes. Each value and class is listed in `vocabulary.json`; adding one
   means adding it there, to the kitchen sink and to `llms.txt` in the same change.
 - No Tailwind or utility-class soup in the library or in pages built with it.
+- Icons are Lucide, limited to the list in `vocabulary.json`. `icons.css` draws
+  `<span class="icon" data-icon="name">` with a CSS mask and works from any origin. `icons.svg` is a
+  sprite for `<svg><use href="icons.svg#name">`, which browsers only load from the page's own origin,
+  so only apps that serve it themselves can use it. Both files carry Lucide's licence; keep it.
 - Custom elements use light DOM only, take string attributes, and are defined behind a
   `customElements.get` guard so the script can load twice. Their markup works before the script
   runs.

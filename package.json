@@ -9,16 +9,20 @@
     "url": "git+https://github.com/muchobien/ui.git"
   },
   "files": [
-    "dist"
+    "dist",
+    "vocabulary.json"
   ],
   "type": "module",
   "exports": {
     "./ui.css": "./dist/ui.css",
     "./tokens.css": "./dist/tokens.css",
-    "./ui.js": "./dist/ui.js"
+    "./ui.js": "./dist/ui.js",
+    "./icons.css": "./dist/icons.css",
+    "./icons.svg": "./dist/icons.svg",
+    "./vocabulary.json": "./vocabulary.json"
   },
   "scripts": {
-    "build": "vp build",
+    "build": "vp build && node scripts/icons.ts",
     "check": "vp check --deny-warnings",
     "fmt": "vp fmt",
     "lint": "vp lint --deny-warnings",
@@ -26,6 +30,7 @@
   },
   "devDependencies": {
     "@types/node": "26.6.11",
+    "lucide-static": "1.86.0",
     "playwright": "1.65.2",
     "typescript": "7.0.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",

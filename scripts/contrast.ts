@@ -30,6 +30,7 @@ for (const surface of surfaces) {
   checks.push({ fg: "fg-muted", bg: [surface, "hover"], min: 4.5 });
   for (const tone of tones) {
     checks.push({ fg: `${tone}-fg`, bg: [surface, `${tone}-subtle`], min: 4.5 });
+    checks.push({ fg: "fg", bg: [surface, `${tone}-subtle`], min: 4.5 });
   }
 }
 for (const tone of tones) {
