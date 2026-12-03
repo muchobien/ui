@@ -26,6 +26,7 @@ icons.css is only needed for icons, ui.js only for ui-* elements. Apps install t
 - Give icon-only buttons an aria-label and their icon aria-hidden="true".
 - Start notices and toasts with what they are (Error:, Saved:) so colour isn't the only signal.
 - Override the look with --mb-* tokens in CSS that isn't in a cascade layer.
+- Check the page before publishing: `npx -p @muchobien/ui ui-lint page.html` (or `pnpm exec ui-lint page.html` in an app). Fix every error it reports.
 
 ## Don't
 

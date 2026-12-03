@@ -8,6 +8,9 @@
     "type": "git",
     "url": "git+https://github.com/muchobien/ui.git"
   },
+  "bin": {
+    "ui-lint": "./dist/ui-lint.mjs"
+  },
   "files": [
     "dist",
     "vocabulary.json"
@@ -22,12 +25,16 @@
     "./vocabulary.json": "./vocabulary.json"
   },
   "scripts": {
-    "build": "vp build && node scripts/icons.ts",
+    "build": "vp build && vp pack && node scripts/icons.ts",
     "site": "pnpm build && rm -rf _site && mkdir _site && cp site/* dist/* vocabulary.json _site/",
     "check": "vp check --deny-warnings",
     "fmt": "vp fmt",
     "lint": "vp lint --deny-warnings",
+    "test": "vp test run",
     "contrast": "node scripts/contrast.ts"
+  },
+  "dependencies": {
+    "html-validate": "11.25.0"
   },
   "devDependencies": {
     "@types/node": "26.6.11",

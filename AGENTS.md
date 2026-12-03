@@ -15,6 +15,7 @@ agent-built pages load it from npm or from jsDelivr.
 | `src/css/components.css` | `ui.components`: `data-*` variants and component classes                                           |
 | `src/css/utils.css`      | `ui.utils`: layout classes and helpers                                                             |
 | `src/js/ui.ts`           | Entry for `ui.js`: the custom elements                                                             |
+| `src/lint/`              | `ui-lint`, built to `dist/ui-lint.mjs` and published as the package's bin; tests and fixtures      |
 | `vocabulary.json`        | The closed list of classes, `data-*` values, custom elements and icons; published                  |
 | `scripts/icons.ts`       | Builds `dist/icons.css` and `dist/icons.svg` from the icons in `vocabulary.json`                   |
 | `site/`                  | The docs site: `index.html`, `kitchen-sink.html` and `llms.txt`; `pnpm site` builds it to `_site/` |
@@ -29,13 +30,14 @@ pnpm install
 pnpm check                    # format, lint and type checks (vp check)
 pnpm fmt                      # format with vp fmt
 pnpm build                    # writes dist/ui.css, tokens.css, ui.js, icons.css and icons.svg
+pnpm test                     # vp test: ui-lint against the site pages and src/lint/fixtures
 pnpm contrast                 # WCAG contrast and sRGB gamut of the colour tokens, both schemes
 pnpm site                     # builds the docs site to _site/; the Deploy workflow publishes it from main
 mise run lint:actions         # after changing .github/workflows
 mise run actions:lock         # after changing an action version; commit actions.lock
 ```
 
-Run `pnpm check` and `pnpm build` before committing, and `pnpm contrast` after changing colours. CI runs the same commands.
+Run `pnpm check`, `pnpm build` and `pnpm test` before committing, and `pnpm contrast` after changing colours. CI runs the same commands.
 
 ## Browser support
 
@@ -81,6 +83,7 @@ Run `pnpm check` and `pnpm build` before committing, and `pnpm contrast` after c
 - Variants are a closed set of `data-*` attributes (`data-variant`, `data-size`), plus a few
   component and layout classes. Each value and class is listed in `vocabulary.json`; adding one
   means adding it there, to the kitchen sink and to `llms.txt` in the same change.
+- `ui-lint <file.html>` checks a page against `vocabulary.json`; the kitchen sink and the docs page must pass it.
 - No Tailwind or utility-class soup in the library or in pages built with it.
 - Icons are Lucide, limited to the list in `vocabulary.json`. `icons.css` draws
   `<span class="icon" data-icon="name">` with a CSS mask and works from any origin. `icons.svg` is a

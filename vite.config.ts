@@ -18,6 +18,12 @@ export default defineConfig({
       },
     },
   },
+  pack: {
+    entry: { "ui-lint": "src/lint/cli.ts" },
+    outDir: "dist",
+    clean: false,
+    platform: "node",
+  },
   fmt: {
     printWidth: 100,
     tabWidth: 2,
