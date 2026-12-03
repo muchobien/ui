@@ -6,18 +6,20 @@ agent-built pages load it from npm or from jsDelivr.
 
 ## Layout
 
-| Path                     | What it holds                                                                     |
-| ------------------------ | --------------------------------------------------------------------------------- |
-| `src/css/index.css`      | Declares the layer order and imports one file per layer; builds to `ui.css`       |
-| `src/css/reset.css`      | `ui.reset`: element defaults the other layers build on                            |
-| `src/css/tokens.css`     | `ui.tokens`: the `--mb-*` custom properties; also published on its own            |
-| `src/css/base.css`       | `ui.base`: native elements styled without classes                                 |
-| `src/css/components.css` | `ui.components`: `data-*` variants and component classes                          |
-| `src/css/utils.css`      | `ui.utils`: layout classes and helpers                                            |
-| `src/js/ui.ts`           | Entry for `ui.js`: the custom elements                                            |
-| `vocabulary.json`        | The closed list of classes, `data-*` values, custom elements and icons; published |
-| `scripts/icons.ts`       | Builds `dist/icons.css` and `dist/icons.svg` from the icons in `vocabulary.json`  |
-| `dist/`                  | Build output, published to npm; not committed                                     |
+| Path                     | What it holds                                                                                      |
+| ------------------------ | -------------------------------------------------------------------------------------------------- |
+| `src/css/index.css`      | Declares the layer order and imports one file per layer; builds to `ui.css`                        |
+| `src/css/reset.css`      | `ui.reset`: element defaults the other layers build on                                             |
+| `src/css/tokens.css`     | `ui.tokens`: the `--mb-*` custom properties; also published on its own                             |
+| `src/css/base.css`       | `ui.base`: native elements styled without classes                                                  |
+| `src/css/components.css` | `ui.components`: `data-*` variants and component classes                                           |
+| `src/css/utils.css`      | `ui.utils`: layout classes and helpers                                                             |
+| `src/js/ui.ts`           | Entry for `ui.js`: the custom elements                                                             |
+| `vocabulary.json`        | The closed list of classes, `data-*` values, custom elements and icons; published                  |
+| `scripts/icons.ts`       | Builds `dist/icons.css` and `dist/icons.svg` from the icons in `vocabulary.json`                   |
+| `site/`                  | The docs site: `index.html`, `kitchen-sink.html` and `llms.txt`; `pnpm site` builds it to `_site/` |
+| `cloudflare.config.ts`   | The Cloudflare Worker that serves `_site/` on `ui.muchobien.dev`                                   |
+| `dist/`                  | Build output, published to npm; not committed                                                      |
 
 ## Commands
 
@@ -28,6 +30,7 @@ pnpm check                    # format, lint and type checks (vp check)
 pnpm fmt                      # format with vp fmt
 pnpm build                    # writes dist/ui.css, tokens.css, ui.js, icons.css and icons.svg
 pnpm contrast                 # WCAG contrast and sRGB gamut of the colour tokens, both schemes
+pnpm site                     # builds the docs site to _site/; the Deploy workflow publishes it from main
 mise run lint:actions         # after changing .github/workflows
 mise run actions:lock         # after changing an action version; commit actions.lock
 ```

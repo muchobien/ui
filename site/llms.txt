@@ -1,0 +1,109 @@
+# @muchobien/ui
+
+> A shared HTML/CSS foundation: one layered stylesheet that styles plain HTML, a closed set of classes and data-* variants, Lucide icons, and six light-DOM custom elements. Targets the latest Chrome and iOS Safari only.
+
+Write semantic HTML and let the stylesheet style it. Use only the classes, data-* values, elements and icons listed here; nothing else exists. Copy markup from the kitchen sink.
+
+- Kitchen sink (canonical markup for every pattern): https://ui.muchobien.dev/kitchen-sink.html
+- Vocabulary (machine-readable list of everything below): https://ui.muchobien.dev/vocabulary.json
+
+## Load it
+
+```html
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@muchobien/ui@0/dist/ui.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@muchobien/ui@0/dist/icons.css">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@muchobien/ui@0/dist/ui.js"></script>
+```
+
+icons.css is only needed for icons, ui.js only for ui-* elements. Apps install the npm package (`pnpm add @muchobien/ui`) and import `@muchobien/ui/ui.css` and `@muchobien/ui/ui.js`.
+
+## Do
+
+- Use native elements: headings, p, ul/ol, table with thead/tbody and th scope, form controls with a label, details/summary, dialog, popover.
+- Wrap the page's content in `<main class="page">`; lay out with stack, cluster, grid and sidebar.
+- Open dialogs with `<button command="show-modal" commandfor="id">` and close them with `<form method="dialog">`. Open popovers and menus with `popovertarget`; they sit below their button.
+- Give icon-only buttons an aria-label and their icon aria-hidden="true".
+- Start notices and toasts with what they are (Error:, Saved:) so colour isn't the only signal.
+- Override the look with --mb-* tokens in CSS that isn't in a cascade layer.
+
+## Don't
+
+- No Tailwind or other utility classes, no inline style attributes, no colours, font sizes or spacing in px written by hand.
+- No classes, data-* values or icons that aren't listed here, and no other stylesheet or icon set.
+- No custom JavaScript for tabs, dialogs, menus, popovers, accordions, copy buttons, sorting or relative times: use the native element or the ui-* element.
+- No role="menu" on .menu, no !important, no font-size on html.
+
+## Native elements (no class needed)
+
+Text: h1–h6, p, a, strong, em, small, code, kbd, pre, mark, blockquote, hr, ul, ol, table.
+Forms: label, input (text, email, search, password, number, date, file, range), textarea (grows with its content), select (customizable picker), checkbox, radio, `<input type="checkbox" switch role="switch">`, progress, fieldset, legend, button. Invalid fields turn red after the user edits them.
+Overlays: dialog (modal with backdrop), [popover], details and summary (details with the same name form an accordion).
+
+## Classes
+
+- stack: Vertical flow with a fixed gap; children lose their own block margins.
+- cluster: Wrapping horizontal row with a gap, for tags, buttons and inline groups.
+- grid: Responsive grid of equal columns at least 16rem wide.
+- sidebar: Two children side by side: the first 16rem wide, the second filling the rest; stacks when narrow.
+- visually-hidden: Hidden on screen, still read by screen readers.
+- card: Bordered box for a group of content.
+- badge: Small label for a status or count; takes data-variant.
+- notice: Inline message box; takes data-variant. Start the text with what it is (Error:, Note:) so colour isn't the only signal.
+- toolbar: Row of controls and filters that wraps when narrow.
+- empty: Empty state for a list or page section.
+- skeleton: Loading placeholder one line tall; mark it aria-hidden="true".
+- menu: A [popover] holding a list of buttons and links, opened by a button with popovertarget.
+- segmented: Radio inputs inside labels drawn as a segmented control; give it role="radiogroup" and aria-label.
+- icon: Lucide icon from icons.css; set data-icon. Decorative icons get aria-hidden="true"; meaningful ones role="img" and aria-label.
+
+## data-* attributes
+
+- data-variant on button: primary, danger, ghost.
+- data-variant on .badge and .notice: accent, success, warning, danger, info.
+- data-size on button, input, select, textarea: sm, lg.
+- data-theme on any element: light, dark (pins the scheme of that subtree).
+- data-icon on .icon: an icon name from the list below.
+
+## Custom elements (load ui.js)
+
+- ui-tabs: Keyboard tabs. Children: a [role=tablist] of buttons (the selected one with aria-selected="true") and one [role=tabpanel] per tab, every panel but the selected one hidden.
+- ui-toast: Notification region, once per page after the main content. Show a toast from script with element.show(message, variant); .notice children rendered by the server are shown on load. Attributes: timeout (Milliseconds before a toast closes itself; omit to keep toasts until dismissed).
+- ui-copy: Wraps a button that copies text and shows Copied. A .icon[data-icon=copy] inside turns into a check. Attributes: for (Id of the element (or input) whose text is copied); value (Literal text to copy instead).
+- ui-time: Wraps <time datetime> and shows it as relative time (3 hours ago) in the page's lang, with the full date as its title.
+- ui-table-sort: Wraps a <table> with a <thead>; every header becomes a sort button. Put raw values in <data value> or <time datetime> when the text is formatted.
+- ui-theme: Wraps a button that switches between light and dark, writing <meta name=color-scheme> and a cookie the server reads. A .icon[data-icon] inside shows sun or moon. Attributes: cookie (Cookie name; defaults to color-scheme).
+
+```html
+<ui-tabs>
+  <div role="tablist" aria-label="Project">
+    <button type="button" aria-selected="true">Overview</button>
+    <button type="button">Settings</button>
+  </div>
+  <div role="tabpanel">…</div>
+  <div role="tabpanel" hidden>…</div>
+</ui-tabs>
+
+<ui-copy for="token"><button type="button" aria-label="Copy token"><span class="icon" data-icon="copy" aria-hidden="true"></span></button></ui-copy>
+
+<ui-time><time datetime="2026-12-02T09:31:00Z">Dec 2, 2026</time></ui-time>
+
+<ui-toast></ui-toast>
+<script type="module">document.querySelector("ui-toast").show("Saved: settings updated.", "success")</script>
+```
+
+## Icons
+
+`<span class="icon" data-icon="name" aria-hidden="true"></span>` (needs icons.css). Names: check, x, plus, minus, chevron-down, chevron-up, chevron-left, chevron-right, arrow-left, arrow-right, arrow-up, arrow-down, external-link, copy, trash-2, pencil, search, settings, menu, ellipsis, info, circle-alert, triangle-alert, circle-check, circle-x, loader-circle, refresh-cw, download, upload, link, eye, eye-off, lock, log-out, user, sun, moon, monitor, git-branch, git-pull-request, git-commit-horizontal, folder, file, calendar, clock, filter, bell, house.
+
+## Tokens
+
+Read them with var() in your own CSS; set them to restyle.
+
+- Surfaces and text: --mb-bg, --mb-surface, --mb-overlay, --mb-hover, --mb-backdrop, --mb-fg, --mb-fg-muted, --mb-on-fill, --mb-border, --mb-border-strong, --mb-focus
+- Tones: --mb-accent-fg, --mb-accent-fill, --mb-accent-subtle, --mb-success-fg, --mb-success-fill, --mb-success-subtle, --mb-warning-fg, --mb-warning-fill, --mb-warning-subtle, --mb-danger-fg, --mb-danger-fill, --mb-danger-subtle, --mb-info-fg, --mb-info-fill, --mb-info-subtle
+- Type: --mb-font-sans, --mb-font-mono, --mb-text-xs, --mb-text-sm, --mb-text-md, --mb-text-lg, --mb-text-xl, --mb-text-2xl
+- Spacing and shape: --mb-space-1, --mb-space-2, --mb-space-3, --mb-space-4, --mb-space-5, --mb-space-6, --mb-radius-sm, --mb-radius-md, --mb-radius-lg, --mb-radius-full, --mb-control-size, --mb-shadow-sm, --mb-shadow-lg
+- Motion: --mb-duration-fast, --mb-duration, --mb-ease
+
+Each tone (accent, success, warning, danger, info) has -fg for text and icons, -fill for solid backgrounds under --mb-on-fill text, and -subtle for tinted backgrounds.

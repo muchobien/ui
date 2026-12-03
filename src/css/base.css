@@ -13,6 +13,10 @@
     padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
   }
 
+  :where([data-theme]) {
+    color: var(--mb-fg);
+  }
+
   :where(h1, h2, h3, h4, h5, h6) {
     margin-block: var(--mb-space-5) var(--mb-space-3);
     font-weight: 600;

@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Kitchen sink · @muchobien/ui</title>
+    <meta name="description" content="Canonical markup for every pattern in @muchobien/ui." />
+    <link rel="stylesheet" href="ui.css" />
+    <link rel="stylesheet" href="icons.css" />
+    <script type="module" src="ui.js"></script>
+  </head>
+  <body>
+    <main class="page stack">
+      <header class="cluster">
+        <h1>Kitchen sink</h1>
+        <ui-theme>
+          <button type="button" data-variant="ghost" aria-label="Switch theme">
+            <span class="icon" data-icon="moon" aria-hidden="true"></span>
+          </button>
+        </ui-theme>
+      </header>
+      <p>
+        Canonical markup for every pattern in <a href="./">@muchobien/ui</a>. Copy from the page
+        source. Classes, <code>data-*</code> values, elements and icons not shown here or listed in
+        <a href="vocabulary.json">vocabulary.json</a> don't exist.
+      </p>
+      <nav aria-label="Sections" class="cluster">
+        <a href="#text">Text</a>
+        <a href="#forms">Forms</a>
+        <a href="#buttons">Buttons</a>
+        <a href="#overlays">Dialog and popover</a>
+        <a href="#disclosure">Details</a>
+        <a href="#components">Components</a>
+        <a href="#layout">Layout</a>
+        <a href="#icons">Icons</a>
+        <a href="#elements">Custom elements</a>
+      </nav>
+
+      <section id="text" class="stack">
+        <h2>Text</h2>
+        <p>
+          Body text with a <a href="#text">link</a>, <code>inline code</code>, <kbd>⌘</kbd>
+          <kbd>K</kbd>, <mark>marked</mark>, <strong>strong</strong>, <em>emphasis</em> and
+          <small>small</small> text.
+        </p>
+        <h3>Lists</h3>
+        <ul>
+          <li>Unordered item</li>
+          <li>Another item</li>
+        </ul>
+        <ol>
+          <li>First step</li>
+          <li>Second step</li>
+        </ol>
+        <blockquote><p>A quoted passage.</p></blockquote>
+        <pre><code>const answer = 42;
+console.log(answer);</code></pre>
+        <table>
+          <caption>
+            Deployments
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Service</th>
+              <th scope="col">Status</th>
+              <th scope="col">Finished</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>api</td>
+              <td><span class="badge" data-variant="success">Running</span></td>
+              <td><time datetime="2026-12-02T12:04">12:04</time></td>
+            </tr>
+            <tr>
+              <td>web</td>
+              <td><span class="badge">Stopped</span></td>
+              <td><time datetime="2026-12-02T09:31">09:31</time></td>
+            </tr>
+          </tbody>
+        </table>
+        <hr />
+      </section>
+
+      <section id="forms" class="stack">
+        <h2>Forms</h2>
+        <form>
+          <fieldset>
+            <legend>Account</legend>
+            <label for="name">Name</label>
+            <input id="name" name="name" autocomplete="name" placeholder="Ada Lovelace" />
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+            <label for="plan">Plan</label>
+            <select id="plan" name="plan">
+              <option>Free</option>
+              <option selected>Pro</option>
+              <option>Team</option>
+            </select>
+            <label for="bio">Bio</label>
+            <textarea id="bio" name="bio" placeholder="A few words"></textarea>
+            <label><input type="checkbox" name="remember" checked /> Remember me</label>
+            <label><input type="radio" name="billing" value="monthly" checked /> Monthly</label>
+            <label><input type="radio" name="billing" value="yearly" /> Yearly</label>
+            <label
+              ><input type="checkbox" name="notify" switch role="switch" checked />
+              Notifications</label
+            >
+            <label for="volume">Volume</label>
+            <input id="volume" name="volume" type="range" value="60" />
+            <label for="upload">Upload</label>
+            <progress id="upload" max="100" value="40">40%</progress>
+            <label for="attachment">Attachment</label>
+            <input id="attachment" name="attachment" type="file" />
+          </fieldset>
+          <div class="cluster">
+            <button type="submit" data-variant="primary">Save</button>
+            <button type="reset">Reset</button>
+          </div>
+        </form>
+        <p>
+          Inputs keep 16px text so iOS doesn't zoom. Invalid fields turn red only after the user has
+          edited them (<code>:user-invalid</code>).
+        </p>
+      </section>
+
+      <section id="buttons" class="stack">
+        <h2>Buttons</h2>
+        <div class="cluster">
+          <button type="button">Default</button>
+          <button type="button" data-variant="primary">Primary</button>
+          <button type="button" data-variant="danger">Delete</button>
+          <button type="button" data-variant="ghost">Ghost</button>
+          <button type="button" disabled>Disabled</button>
+        </div>
+        <div class="toolbar">
+          <button type="button" data-size="sm">Small</button>
+          <button type="button">Medium</button>
+          <button type="button" data-size="lg">Large</button>
+          <button type="button" data-variant="primary">
+            <span class="icon" data-icon="plus" aria-hidden="true"></span>New project
+          </button>
+          <button type="button" aria-label="Settings">
+            <span class="icon" data-icon="settings" aria-hidden="true"></span>
+          </button>
+          <input type="search" data-size="sm" aria-label="Search" placeholder="Small input" />
+        </div>
+      </section>
+
+      <section id="overlays" class="stack">
+        <h2>Dialog and popover</h2>
+        <p>
+          Open a dialog with <code>command="show-modal"</code> and a popover with
+          <code>popovertarget</code>; neither needs script. A popover sits below the button that
+          opens it.
+        </p>
+        <div class="cluster">
+          <button type="button" command="show-modal" commandfor="confirm-delete">
+            Delete project…
+          </button>
+          <button type="button" popovertarget="help">What's this?</button>
+          <button type="button" popovertarget="project-actions">
+            <span class="icon" data-icon="ellipsis" aria-hidden="true"></span>Actions
+          </button>
+        </div>
+        <dialog id="confirm-delete" aria-labelledby="confirm-delete-title" closedby="any">
+          <h2 id="confirm-delete-title">Delete this project?</h2>
+          <p>Its deployments and settings are removed. This can't be undone.</p>
+          <form method="dialog" class="cluster">
+            <button value="cancel" autofocus>Cancel</button>
+            <button value="delete" data-variant="danger">Delete</button>
+          </form>
+        </dialog>
+        <div id="help" popover>
+          <p>A popover closes when you click outside it or press Escape.</p>
+        </div>
+        <div id="project-actions" class="menu" popover>
+          <button type="button">
+            <span class="icon" data-icon="pencil" aria-hidden="true"></span>Rename
+          </button>
+          <button type="button">
+            <span class="icon" data-icon="copy" aria-hidden="true"></span>Duplicate
+          </button>
+          <a href="#overlays"
+            ><span class="icon" data-icon="external-link" aria-hidden="true"></span>Open in new
+            tab</a
+          >
+          <hr />
+          <button type="button" data-variant="danger">
+            <span class="icon" data-icon="trash-2" aria-hidden="true"></span>Delete
+          </button>
+        </div>
+      </section>
+
+      <section id="disclosure" class="stack">
+        <h2>Details</h2>
+        <details>
+          <summary>What is a disclosure?</summary>
+          <p>Content that shows when the summary is clicked.</p>
+        </details>
+        <p>
+          Details that share a <code>name</code> form an accordion: opening one closes the others.
+        </p>
+        <div>
+          <details name="faq" open>
+            <summary>Which browsers are supported?</summary>
+            <p>The latest Chrome and the latest iOS Safari.</p>
+          </details>
+          <details name="faq">
+            <summary>Does it need JavaScript?</summary>
+            <p>Only for the <code>ui-*</code> elements.</p>
+          </details>
+        </div>
+      </section>
+
+      <section id="components" class="stack">
+        <h2>Components</h2>
+        <h3>Badge</h3>
+        <div class="cluster">
+          <span class="badge">Draft</span>
+          <span class="badge" data-variant="accent">New</span>
+          <span class="badge" data-variant="success">Passed</span>
+          <span class="badge" data-variant="warning">Pending</span>
+          <span class="badge" data-variant="danger">Failed</span>
+          <span class="badge" data-variant="info">Beta</span>
+        </div>
+        <h3>Notice</h3>
+        <p>Start the text with what it is, so colour isn't the only signal.</p>
+        <div class="notice"><strong>Note:</strong> Builds run on every push to main.</div>
+        <div class="notice" data-variant="accent">
+          <strong>New:</strong> Previews now deploy per branch.
+        </div>
+        <div class="notice" data-variant="success">
+          <strong>Done:</strong> The project was created.
+        </div>
+        <div class="notice" data-variant="warning">
+          <strong>Warning:</strong> The certificate expires in 3 days.
+        </div>
+        <div class="notice" data-variant="danger" role="alert">
+          <strong>Error:</strong> The deploy failed.
+        </div>
+        <div class="notice" data-variant="info">
+          <strong>Info:</strong> Maintenance is planned for Sunday.
+        </div>
+        <h3>Card</h3>
+        <div class="grid">
+          <article class="card">
+            <h4>orbit</h4>
+            <p>File sharing on the tailnet.</p>
+          </article>
+          <article class="card">
+            <h4>moonbase</h4>
+            <p>The home server's services.</p>
+          </article>
+          <article class="card stack" aria-busy="true" aria-label="Loading">
+            <span class="skeleton"></span>
+            <span class="skeleton"></span>
+            <span class="skeleton"></span>
+          </article>
+        </div>
+        <h3>Toolbar and segmented control</h3>
+        <div class="toolbar">
+          <input type="search" aria-label="Filter projects" placeholder="Filter" />
+          <select aria-label="Sort">
+            <option>Newest</option>
+            <option>Oldest</option>
+          </select>
+          <div class="segmented" role="radiogroup" aria-label="View">
+            <label><input type="radio" name="view" value="list" checked />List</label>
+            <label><input type="radio" name="view" value="board" />Board</label>
+          </div>
+          <button type="button" data-variant="primary">
+            <span class="icon" data-icon="plus" aria-hidden="true"></span>New
+          </button>
+        </div>
+        <h3>Empty state</h3>
+        <section class="empty">
+          <h4>No deployments yet</h4>
+          <p>Deployments appear here after the first push.</p>
+          <button type="button" data-variant="primary">Deploy now</button>
+        </section>
+      </section>
+
+      <section id="layout" class="stack">
+        <h2>Layout</h2>
+        <p>
+          <code>page</code> centres the main column. <code>stack</code> spaces children vertically,
+          <code>cluster</code> wraps them in a row, <code>grid</code> makes equal columns at least
+          16rem wide, and <code>sidebar</code> puts a 16rem column beside the content, stacking when
+          narrow. <code>visually-hidden</code> hides text that screen readers still read.
+        </p>
+        <div class="sidebar">
+          <nav class="card" aria-label="Project">
+            <ul>
+              <li><a href="#layout" aria-current="page">Overview</a></li>
+              <li><a href="#layout">Deployments</a></li>
+              <li><a href="#layout">Settings</a></li>
+            </ul>
+          </nav>
+          <div class="stack">
+            <h3>Overview</h3>
+            <p>The main content sits beside the navigation and takes the remaining width.</p>
+          </div>
+        </div>
+
+        <form role="search" class="toolbar">
+          <label for="site-search" class="visually-hidden">Search projects</label>
+          <input id="site-search" name="q" type="search" placeholder="Search projects" />
+          <button type="submit">Search</button>
+        </form>
+        <h3>Pinned scheme</h3>
+        <p><code>data-theme</code> pins a subtree to light or dark.</p>
+        <div class="grid">
+          <div class="card" data-theme="light">
+            <p>Always light.</p>
+            <button type="button" data-variant="primary">Primary</button>
+          </div>
+          <div class="card" data-theme="dark">
+            <p>Always dark.</p>
+            <button type="button" data-variant="primary">Primary</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="icons" class="stack">
+        <h2>Icons</h2>
+        <p>
+          Load <code>icons.css</code> and write
+          <code>&lt;span class="icon" data-icon="name"&gt;</code>. Icons take the text colour and
+          size. Add <code>aria-hidden="true"</code> next to text, or <code>role="img"</code> and
+          <code>aria-label</code> when the icon stands alone.
+        </p>
+        <div class="cluster">
+          <span class="badge"
+            ><span class="icon" data-icon="check" aria-hidden="true"></span>check</span
+          >
+          <span class="badge"><span class="icon" data-icon="x" aria-hidden="true"></span>x</span>
+          <span class="badge"
+            ><span class="icon" data-icon="plus" aria-hidden="true"></span>plus</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="minus" aria-hidden="true"></span>minus</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="chevron-down" aria-hidden="true"></span
+            >chevron-down</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="chevron-up" aria-hidden="true"></span>chevron-up</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="chevron-left" aria-hidden="true"></span
+            >chevron-left</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="chevron-right" aria-hidden="true"></span
+            >chevron-right</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="arrow-left" aria-hidden="true"></span>arrow-left</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="arrow-right" aria-hidden="true"></span>arrow-right</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="arrow-up" aria-hidden="true"></span>arrow-up</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="arrow-down" aria-hidden="true"></span>arrow-down</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="external-link" aria-hidden="true"></span
+            >external-link</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="copy" aria-hidden="true"></span>copy</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="trash-2" aria-hidden="true"></span>trash-2</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="pencil" aria-hidden="true"></span>pencil</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="search" aria-hidden="true"></span>search</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="settings" aria-hidden="true"></span>settings</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="menu" aria-hidden="true"></span>menu</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="ellipsis" aria-hidden="true"></span>ellipsis</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="info" aria-hidden="true"></span>info</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="circle-alert" aria-hidden="true"></span
+            >circle-alert</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="triangle-alert" aria-hidden="true"></span
+            >triangle-alert</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="circle-check" aria-hidden="true"></span
+            >circle-check</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="circle-x" aria-hidden="true"></span>circle-x</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="loader-circle" aria-hidden="true"></span
+            >loader-circle</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="refresh-cw" aria-hidden="true"></span>refresh-cw</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="download" aria-hidden="true"></span>download</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="upload" aria-hidden="true"></span>upload</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="link" aria-hidden="true"></span>link</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="eye" aria-hidden="true"></span>eye</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="eye-off" aria-hidden="true"></span>eye-off</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="lock" aria-hidden="true"></span>lock</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="log-out" aria-hidden="true"></span>log-out</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="user" aria-hidden="true"></span>user</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="sun" aria-hidden="true"></span>sun</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="moon" aria-hidden="true"></span>moon</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="monitor" aria-hidden="true"></span>monitor</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="git-branch" aria-hidden="true"></span>git-branch</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="git-pull-request" aria-hidden="true"></span
+            >git-pull-request</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="git-commit-horizontal" aria-hidden="true"></span
+            >git-commit-horizontal</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="folder" aria-hidden="true"></span>folder</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="file" aria-hidden="true"></span>file</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="calendar" aria-hidden="true"></span>calendar</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="clock" aria-hidden="true"></span>clock</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="filter" aria-hidden="true"></span>filter</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="bell" aria-hidden="true"></span>bell</span
+          >
+          <span class="badge"
+            ><span class="icon" data-icon="house" aria-hidden="true"></span>house</span
+          >
+        </div>
+      </section>
+
+      <section id="elements" class="stack">
+        <h2>Custom elements</h2>
+        <p>Load <code>ui.js</code> for these. Their markup is readable before the script runs.</p>
+
+        <h3>ui-tabs</h3>
+        <ui-tabs>
+          <div role="tablist" aria-label="Project">
+            <button type="button" aria-selected="true">Overview</button>
+            <button type="button">Activity</button>
+            <button type="button">Settings</button>
+          </div>
+          <div role="tabpanel"><p>What the project is and who owns it.</p></div>
+          <div role="tabpanel" hidden><p>Recent deployments and comments.</p></div>
+          <div role="tabpanel" hidden><p>Domains, environment and members.</p></div>
+        </ui-tabs>
+
+        <h3>ui-copy</h3>
+        <div class="cluster">
+          <code id="install-command">pnpm add @muchobien/ui</code>
+          <ui-copy for="install-command">
+            <button
+              type="button"
+              data-variant="ghost"
+              data-size="sm"
+              aria-label="Copy install command"
+            >
+              <span class="icon" data-icon="copy" aria-hidden="true"></span>
+            </button>
+          </ui-copy>
+          <ui-copy value="prj_8f2k1">
+            <button type="button" data-size="sm">Copy project ID</button>
+          </ui-copy>
+        </div>
+
+        <h3>ui-time</h3>
+        <p>
+          Deployed
+          <ui-time><time datetime="2026-12-02T09:31:00Z">Dec 2, 2026, 09:31 UTC</time></ui-time
+          >.
+        </p>
+
+        <h3>ui-table-sort</h3>
+        <ui-table-sort>
+          <table>
+            <caption>
+              Projects
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Requests</th>
+                <th scope="col">Updated</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>orbit</td>
+                <td><data value="1204">1,204</data></td>
+                <td><time datetime="2026-11-02">Nov 2</time></td>
+              </tr>
+              <tr>
+                <td>lyra</td>
+                <td><data value="98">98</data></td>
+                <td><time datetime="2026-12-01">Dec 1</time></td>
+              </tr>
+              <tr>
+                <td>moonbase</td>
+                <td><data value="12104">12,104</data></td>
+                <td><time datetime="2025-06-15">Jun 15, 2025</time></td>
+              </tr>
+            </tbody>
+          </table>
+        </ui-table-sort>
+
+        <h3>ui-toast</h3>
+        <p>
+          Put one <code>ui-toast</code> at the end of <code>body</code> and call
+          <code>show(message, variant)</code>.
+        </p>
+        <div class="cluster">
+          <button type="button" id="toast-success">Show success</button>
+          <button type="button" id="toast-danger">Show error</button>
+        </div>
+
+        <h3>ui-theme</h3>
+        <p>
+          The button in the header switches between light and dark. It writes
+          <code>&lt;meta name="color-scheme"&gt;</code> and a <code>color-scheme</code> cookie;
+          server-rendered pages read the cookie and write the meta tag themselves.
+        </p>
+      </section>
+    </main>
+    <ui-toast></ui-toast>
+    <script type="module">
+      const toasts = document.querySelector("ui-toast");
+      document.querySelector("#toast-success").addEventListener("click", () => {
+        toasts.show("Saved: the project settings were updated.", "success");
+      });
+      document.querySelector("#toast-danger").addEventListener("click", () => {
+        toasts.show("Error: the deploy failed.", "danger");
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>@muchobien/ui</title>
+    <meta
+      name="description"
+      content="A shared HTML/CSS foundation: one layered stylesheet, its tokens, Lucide icons and a few light-DOM custom elements."
+    />
+    <link rel="stylesheet" href="ui.css" />
+    <link rel="stylesheet" href="icons.css" />
+    <script type="module" src="ui.js"></script>
+  </head>
+  <body>
+    <main class="page stack">
+      <header class="cluster">
+        <h1>@muchobien/ui</h1>
+        <ui-theme>
+          <button type="button" data-variant="ghost" aria-label="Switch theme">
+            <span class="icon" data-icon="moon" aria-hidden="true"></span>
+          </button>
+        </ui-theme>
+      </header>
+      <p>
+        One layered stylesheet that styles plain HTML, a closed set of classes and
+        <code>data-*</code> variants, Lucide icons, and six light-DOM custom elements for what the
+        platform doesn't do yet. Built for the latest Chrome and iOS Safari.
+      </p>
+      <div class="cluster">
+        <a href="kitchen-sink.html">Kitchen sink</a>
+        <a href="llms.txt">llms.txt</a>
+        <a href="vocabulary.json">vocabulary.json</a>
+        <a href="https://github.com/muchobien/ui">Source on GitHub</a>
+      </div>
+
+      <h2>Load it</h2>
+      <pre><code>&lt;meta name="color-scheme" content="light dark"&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@muchobien/ui@0/dist/ui.css"&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@muchobien/ui@0/dist/icons.css"&gt;
+&lt;script type="module" src="https://cdn.jsdelivr.net/npm/@muchobien/ui@0/dist/ui.js"&gt;&lt;/script&gt;</code></pre>
+      <p>
+        <code>icons.css</code> is only needed for icons and <code>ui.js</code> only for the
+        <code>ui-*</code> elements. In an app, install it from npm instead:
+      </p>
+      <pre><code>pnpm add @muchobien/ui</code></pre>
+      <pre><code>import "@muchobien/ui/ui.css";
+import "@muchobien/ui/ui.js";</code></pre>
+
+      <h2>Override it</h2>
+      <p>
+        Every rule sits in a cascade layer (<code>ui.reset</code>, <code>ui.tokens</code>,
+        <code>ui.base</code>, <code>ui.components</code>, <code>ui.utils</code>), so any CSS of your
+        own that isn't in a layer wins without <code>!important</code>. Change colours, spacing and
+        radii by setting the <code>--mb-*</code> tokens.
+      </p>
+      <pre><code>:root {
+  --mb-accent-fill: light-dark(oklch(52% 0.17 150), oklch(55% 0.17 150));
+}</code></pre>
+      <p>
+        Pin a scheme with <code>&lt;meta name="color-scheme" content="dark"&gt;</code>, or a subtree
+        with <code>data-theme="dark"</code>.
+      </p>
+    </main>
+  </body>
+</html>

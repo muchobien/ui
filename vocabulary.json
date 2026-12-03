@@ -1,6 +1,10 @@
 {
   "$comment": "The closed markup vocabulary of @muchobien/ui. Native elements need no class; everything else a page may use is listed here.",
   "classes": {
+    "page": {
+      "layer": "ui.utils",
+      "description": "Centred column for a page's main content, at most 64rem wide, with padding."
+    },
     "stack": {
       "layer": "ui.utils",
       "description": "Vertical flow with a fixed gap; children lose their own block margins."
