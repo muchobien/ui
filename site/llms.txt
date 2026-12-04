@@ -75,6 +75,8 @@ Overlays: dialog (modal with backdrop), [popover], details and summary (details 
 - ui-table-sort: Wraps a <table> with a <thead>; every header becomes a sort button. Put raw values in <data value> or <time datetime> when the text is formatted.
 - ui-theme: Wraps a button that switches between light and dark, writing <meta name=color-scheme> and a cookie. A server can read the cookie to pin the scheme; otherwise the element applies it when the page loads. A .icon[data-icon] inside shows sun or moon. Attributes: cookie (Cookie name; defaults to color-scheme).
 
+The text the elements write is English by default. For other languages set: label and label-dismiss on ui-toast; label-copied and label-failed on ui-copy; label-ascending and label-descending on ui-table-sort ({column} is replaced with the header's text); label-light and label-dark on ui-theme.
+
 ```html
 <ui-tabs>
   <div role="tablist" aria-label="Project">

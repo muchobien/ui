@@ -86,14 +86,18 @@
     "ui-toast": {
       "description": "Notification region, once per page after the main content. Show a toast from script with element.show(message, variant); .notice children rendered by the server are shown on load.",
       "attributes": {
-        "timeout": "Milliseconds before a toast closes itself; omit to keep toasts until dismissed."
+        "timeout": "Milliseconds before a toast closes itself; omit to keep toasts until dismissed.",
+        "label": "Accessible name of the region; defaults to Notifications.",
+        "label-dismiss": "Accessible name of each toast's close button; defaults to Dismiss."
       }
     },
     "ui-copy": {
       "description": "Wraps a button that copies text and shows Copied. A .icon[data-icon=copy] inside turns into a check.",
       "attributes": {
         "for": "Id of the element (or input) whose text is copied.",
-        "value": "Literal text to copy instead."
+        "value": "Literal text to copy instead.",
+        "label-copied": "Message shown after copying; defaults to Copied.",
+        "label-failed": "Message shown when copying fails; defaults to Copy failed."
       }
     },
     "ui-time": {
@@ -102,12 +106,17 @@
     },
     "ui-table-sort": {
       "description": "Wraps a <table> with a <thead>; every header becomes a sort button. Put raw values in <data value> or <time datetime> when the text is formatted.",
-      "attributes": {}
+      "attributes": {
+        "label-ascending": "Announcement after an ascending sort, with {column} for the header's text; defaults to Sorted by {column}, ascending.",
+        "label-descending": "Announcement after a descending sort, with {column} for the header's text; defaults to Sorted by {column}, descending."
+      }
     },
     "ui-theme": {
       "description": "Wraps a button that switches between light and dark, writing <meta name=color-scheme> and a cookie. A server can read the cookie to pin the scheme; otherwise the element applies it when the page loads. A .icon[data-icon] inside shows sun or moon.",
       "attributes": {
-        "cookie": "Cookie name; defaults to color-scheme."
+        "cookie": "Cookie name; defaults to color-scheme.",
+        "label-light": "Accessible name of an icon-only button when it switches to light; defaults to Switch to light theme.",
+        "label-dark": "Accessible name of an icon-only button when it switches to dark; defaults to Switch to dark theme."
       }
     }
   },

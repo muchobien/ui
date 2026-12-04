@@ -114,7 +114,6 @@ class UiToast extends HTMLElement {
   constructor() {
     super();
     this.#internals.role = "region";
-    this.#internals.ariaLabel = "Notifications";
     this.addEventListener("click", (event) => {
       const button = (event.target as Element).closest("button[data-dismiss]");
       const toast = [...this.children].find((child) => button && child.contains(button));
@@ -126,6 +125,7 @@ class UiToast extends HTMLElement {
 
   connectedCallback() {
     this.popover = "manual";
+    this.#internals.ariaLabel = this.getAttribute("label") ?? "Notifications";
     for (const notice of this.querySelectorAll<HTMLElement>(":scope > .notice")) {
       const toast = document.createElement("div");
       notice.replaceWith(toast);
@@ -176,7 +176,7 @@ class UiToast extends HTMLElement {
     close.dataset.dismiss = "";
     close.dataset.variant = "ghost";
     close.dataset.size = "sm";
-    close.ariaLabel = "Dismiss";
+    close.ariaLabel = this.getAttribute("label-dismiss") ?? "Dismiss";
     close.innerHTML = xIcon;
     notice.append(close);
     if (!this.matches(":popover-open")) {
@@ -238,7 +238,10 @@ class UiCopy extends HTMLElement {
     } catch {
       copied = false;
     }
-    let message = copied ? "Copied" : "Copy failed";
+    let message = this.getAttribute("label-copied") ?? "Copied";
+    if (!copied) {
+      message = this.getAttribute("label-failed") ?? "Copy failed";
+    }
     if (message === lastCopyMessage) {
       message += "\u00a0";
     }
@@ -393,7 +396,8 @@ class UiTableSort extends HTMLElement {
         body.append(row);
       }
     }
-    this.#status.textContent = `Sorted by ${button.textContent.trim()}, ${direction}`;
+    const template = this.getAttribute(`label-${direction}`) ?? `Sorted by {column}, ${direction}`;
+    this.#status.textContent = template.replace("{column}", button.textContent.trim());
   }
 }
 
@@ -407,7 +411,7 @@ class UiTheme extends HTMLElement {
       icon.dataset.icon = next === "dark" ? "moon" : "sun";
     }
     if (button && !button.textContent.trim()) {
-      button.ariaLabel = `Switch to ${next} theme`;
+      button.ariaLabel = this.getAttribute(`label-${next}`) ?? `Switch to ${next} theme`;
     }
   };
 

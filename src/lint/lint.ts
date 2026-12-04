@@ -106,11 +106,25 @@ class LibraryStylesheet extends Rule {
 
 const elementMeta = {
   "ui-tabs": { flow: true },
-  "ui-toast": { flow: true },
-  "ui-copy": { flow: true, phrasing: true, attributes: { for: {}, value: {} } },
+  "ui-toast": {
+    flow: true,
+    attributes: { timeout: {}, label: {}, "label-dismiss": {} },
+  },
+  "ui-copy": {
+    flow: true,
+    phrasing: true,
+    attributes: { for: {}, value: {}, "label-copied": {}, "label-failed": {} },
+  },
   "ui-time": { flow: true, phrasing: true },
-  "ui-table-sort": { flow: true },
-  "ui-theme": { flow: true, phrasing: true, attributes: { cookie: {} } },
+  "ui-table-sort": {
+    flow: true,
+    attributes: { "label-ascending": {}, "label-descending": {} },
+  },
+  "ui-theme": {
+    flow: true,
+    phrasing: true,
+    attributes: { cookie: {}, "label-light": {}, "label-dark": {} },
+  },
 };
 
 export async function lint(files: string[]) {
