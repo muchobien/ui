@@ -31,12 +31,14 @@
     "fmt": "vp fmt",
     "lint": "vp lint --deny-warnings",
     "test": "vp test run",
-    "contrast": "node scripts/contrast.ts"
+    "contrast": "node scripts/contrast.ts",
+    "visual": "docker run --rm --platform linux/amd64 --ipc=host -v \"$PWD\":/work -w /work mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5 node_modules/.bin/playwright test"
   },
   "dependencies": {
     "html-validate": "11.25.0"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.2",
     "@types/node": "26.6.11",
     "cf": "1.0.0-rc.7",
     "lucide-static": "1.86.0",

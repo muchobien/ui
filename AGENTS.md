@@ -15,6 +15,7 @@ agent-built pages load it from npm or from jsDelivr.
 | `src/css/components.css` | `ui.components`: `data-*` variants and component classes                                           |
 | `src/css/utils.css`      | `ui.utils`: layout classes and helpers                                                             |
 | `src/js/ui.ts`           | Entry for `ui.js`: the custom elements                                                             |
+| `tests/`                 | Playwright screenshot tests of the kitchen sink and their reference images in `tests/screenshots/` |
 | `src/lint/`              | `ui-lint`, built to `dist/ui-lint.mjs` and published as the package's bin; tests and fixtures      |
 | `vocabulary.json`        | The closed list of classes, `data-*` values, custom elements and icons; published                  |
 | `scripts/icons.ts`       | Builds `dist/icons.css` and `dist/icons.svg` from the icons in `vocabulary.json`                   |
@@ -32,12 +33,14 @@ pnpm fmt                      # format with vp fmt
 pnpm build                    # writes dist/ui.css, tokens.css, ui.js, icons.css and icons.svg
 pnpm test                     # vp test: ui-lint against the site pages and src/lint/fixtures
 pnpm contrast                 # WCAG contrast and sRGB gamut of the colour tokens, both schemes
+pnpm visual                   # after pnpm site: screenshot tests in the Playwright Docker image
+pnpm visual --update-snapshots # rewrite the reference images after an intended visual change
 pnpm site                     # builds the docs site to _site/; the Deploy workflow publishes it from main
 mise run lint:actions         # after changing .github/workflows
 mise run actions:lock         # after changing an action version; commit actions.lock
 ```
 
-Run `pnpm check`, `pnpm build` and `pnpm test` before committing, and `pnpm contrast` after changing colours. CI runs the same commands.
+Run `pnpm check`, `pnpm build` and `pnpm test` before committing, `pnpm contrast` after changing colours, and `pnpm site && pnpm visual` after changing CSS, the elements or the kitchen sink. CI runs the same commands; the screenshot job runs in the same Docker image, so update reference images with `pnpm visual --update-snapshots`, never from a browser on macOS, and commit them with the change.
 
 ## Browser support
 

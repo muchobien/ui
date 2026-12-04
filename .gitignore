@@ -2,3 +2,5 @@ node_modules/
 dist/
 _site/
 .cloudflare/
+test-results/
+playwright-report/
