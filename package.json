@@ -1,6 +1,6 @@
 {
   "name": "@muchobien/ui",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Shared HTML/CSS UI foundation for server-rendered apps and agent-built pages",
   "homepage": "https://ui.muchobien.dev",
   "license": "MIT",
@@ -32,7 +32,8 @@
     "lint": "vp lint --deny-warnings",
     "test": "vp test run",
     "contrast": "node scripts/contrast.ts",
-    "visual": "docker run --rm --platform linux/amd64 --ipc=host -v \"$PWD\":/work -w /work mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5 node_modules/.bin/playwright test"
+    "visual": "docker run --rm --platform linux/amd64 --ipc=host -v \"$PWD\":/work -w /work mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5 node_modules/.bin/playwright test",
+    "sri": "node scripts/sri.ts"
   },
   "dependencies": {
     "html-validate": "11.25.0"

@@ -36,11 +36,19 @@ pnpm contrast                 # WCAG contrast and sRGB gamut of the colour token
 pnpm visual                   # after pnpm site: screenshot tests in the Playwright Docker image
 pnpm visual --update-snapshots # rewrite the reference images after an intended visual change
 pnpm site                     # builds the docs site to _site/; the Deploy workflow publishes it from main
+pnpm sri                      # after pnpm build: writes the pinned jsDelivr tags and SRI hashes in README.md
 mise run lint:actions         # after changing .github/workflows
 mise run actions:lock         # after changing an action version; commit actions.lock
 ```
 
 Run `pnpm check`, `pnpm build` and `pnpm test` before committing, `pnpm contrast` after changing colours, and `pnpm site && pnpm visual` after changing CSS, the elements or the kitchen sink. CI runs the same commands; the screenshot job runs in the same Docker image, so update reference images with `pnpm visual --update-snapshots`, never from a browser on macOS, and commit them with the change.
+
+## Releases
+
+1. Set `version` in `package.json`, then run `pnpm build`, `pnpm sri` and `pnpm fmt`, and commit.
+2. Tag the commit `v<version>` and push the tag. The Release workflow checks the tag against
+   `package.json` and the README's hashes against the build, then publishes to npm with trusted
+   publishing, which adds provenance. No npm token is stored.
 
 ## Browser support
 
