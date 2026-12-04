@@ -4,7 +4,7 @@ import vocabulary from "../../vocabulary.json" with { type: "json" };
 const colourPattern =
   /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\(|(?<![\w-])(?:white|black|red|green|blue|gr[ae]y|yellow|orange|purple|pink|brown)(?![\w-])/i;
 const libraryStylesheet =
-  /^(?:https:\/\/cdn\.jsdelivr\.net\/npm\/@muchobien\/ui(?:@[^/]+)?\/dist\/|https:\/\/ui\.muchobien\.dev\/(?:[^/]+\/)*|(?![a-z]+:|\/\/)(?:[^/]+\/)*)(?:ui|tokens|icons)\.css$/;
+  /^(?:https:\/\/cdn\.jsdelivr\.net\/npm\/@muchobien\/ui(?:@[^/]+)?\/dist\/|https:\/\/ui\.muchobien\.dev\/(?:[^/]+\/)*|(?![a-z]+:|\/\/)\/?(?:[^/]+\/)*)(?:ui|tokens|icons)\.css$/;
 const variantAttributes: Record<string, Record<string, string[] | string>> = vocabulary.attributes;
 
 class Vocabulary extends Rule {

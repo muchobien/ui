@@ -1,8 +1,8 @@
 import { expect, test } from "vite-plus/test";
 import { lint } from "./lint.ts";
 
-test("the kitchen sink and the docs page pass", async () => {
-  const report = await lint(["site/kitchen-sink.html", "site/index.html"]);
+test("the site's pages pass", async () => {
+  const report = await lint(["site/kitchen-sink.html", "site/index.html", "site/404.html"]);
   expect(report.results.flatMap((result) => result.messages)).toEqual([]);
 });
 

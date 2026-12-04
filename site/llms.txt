@@ -4,7 +4,7 @@
 
 Write semantic HTML and let the stylesheet style it. Use only the classes, data-* values, elements and icons listed here; nothing else exists. Copy markup from the kitchen sink.
 
-- Kitchen sink (canonical markup for every pattern): https://ui.muchobien.dev/kitchen-sink.html
+- Kitchen sink (canonical markup for every pattern): https://ui.muchobien.dev/kitchen-sink
 - Vocabulary (machine-readable list of everything below): https://ui.muchobien.dev/vocabulary.json
 
 ## Load it
