@@ -419,7 +419,7 @@ class UiTheme extends HTMLElement {
       }
       const target = this.#scheme() === "dark" ? "light" : "dark";
       const system = this.#media.matches ? "dark" : "light";
-      const cookie = this.getAttribute("cookie") ?? "color-scheme";
+      const cookie = this.#cookie();
       const secure = location.protocol === "https:" ? "; secure" : "";
       if (target === system) {
         document.cookie = `${cookie}=; path=/; max-age=0; samesite=lax${secure}`;
@@ -436,12 +436,29 @@ class UiTheme extends HTMLElement {
   }
 
   connectedCallback() {
+    const cookie = this.#cookie();
+    const saved = document.cookie
+      .split("; ")
+      .find((entry) => entry.startsWith(`${cookie}=`))
+      ?.slice(cookie.length + 1);
+    const meta = this.#meta();
+    if (
+      (saved === "light" || saved === "dark") &&
+      meta.content !== "light" &&
+      meta.content !== "dark"
+    ) {
+      meta.content = saved;
+    }
     this.#media.addEventListener("change", this.#render);
     this.#render();
   }
 
   disconnectedCallback() {
     this.#media.removeEventListener("change", this.#render);
+  }
+
+  #cookie() {
+    return this.getAttribute("cookie") ?? "color-scheme";
   }
 
   #meta() {

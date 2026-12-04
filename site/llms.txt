@@ -73,7 +73,7 @@ Overlays: dialog (modal with backdrop), [popover], details and summary (details 
 - ui-copy: Wraps a button that copies text and shows Copied. A .icon[data-icon=copy] inside turns into a check. Attributes: for (Id of the element (or input) whose text is copied); value (Literal text to copy instead).
 - ui-time: Wraps <time datetime> and shows it as relative time (3 hours ago) in the page's lang, with the full date as its title.
 - ui-table-sort: Wraps a <table> with a <thead>; every header becomes a sort button. Put raw values in <data value> or <time datetime> when the text is formatted.
-- ui-theme: Wraps a button that switches between light and dark, writing <meta name=color-scheme> and a cookie the server reads. A .icon[data-icon] inside shows sun or moon. Attributes: cookie (Cookie name; defaults to color-scheme).
+- ui-theme: Wraps a button that switches between light and dark, writing <meta name=color-scheme> and a cookie. A server can read the cookie to pin the scheme; otherwise the element applies it when the page loads. A .icon[data-icon] inside shows sun or moon. Attributes: cookie (Cookie name; defaults to color-scheme).
 
 ```html
 <ui-tabs>

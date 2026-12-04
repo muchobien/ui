@@ -105,7 +105,7 @@
       "attributes": {}
     },
     "ui-theme": {
-      "description": "Wraps a button that switches between light and dark, writing <meta name=color-scheme> and a cookie the server reads. A .icon[data-icon] inside shows sun or moon.",
+      "description": "Wraps a button that switches between light and dark, writing <meta name=color-scheme> and a cookie. A server can read the cookie to pin the scheme; otherwise the element applies it when the page loads. A .icon[data-icon] inside shows sun or moon.",
       "attributes": {
         "cookie": "Cookie name; defaults to color-scheme."
       }
