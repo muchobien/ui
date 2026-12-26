@@ -26,7 +26,7 @@ agent-built pages load it from npm or from jsDelivr.
 ## Commands
 
 ```zsh
-mise install                  # node, pnpm, jactionlint, gh-actions-lock
+mise install                  # node, pnpm, arbitre, gh-actions-lock
 pnpm install
 pnpm check                    # format, lint and type checks (vp check)
 pnpm fmt                      # format with vp fmt
