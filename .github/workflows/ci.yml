@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5.5.0
-      - name: jactionlint
+      - name: arbitre
         run: mise run lint:actions
       - name: Actions lockfile
         env:
